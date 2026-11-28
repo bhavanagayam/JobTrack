@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobTrack - Job Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+        }
+        h1 {
+            color: #2563eb;
+            text-align: center;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+        }
+        .job {
+            background: #eef2ff;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JobTrack</h1>
+        <p>Track Your Job Applications</p>
+
+        <input id="company" placeholder="Company Name">
+        <input id="role" placeholder="Job Role">
+
+        <select id="status">
+            <option>Applied</option>
+            <option>Interview</option>
+            <option>Selected</option>
+            <option>Rejected</option>
+        </select>
+
+        <button onclick="addJob()">Add Job</button>
+
+        <h2>My Applications</h2>
+        <div id="jobs"></div>
+    </div>
+
+    <script>
+        let applications = [];
+
+        function addJob() {
+            let company = document.getElementById("company").value.trim();
+            let role = document.getElementById("role").value.trim();
+            let status = document.getElementById("status").value;
+
+            if (!company || !role) {
+                alert("Please enter company and job role");
+                return;
+            }
+
+            applications.push({company, role, status});
+            displayJobs();
+
+            document.getElementById("company").value = "";
+            document.getElementById("role").value = "";
+        }
+
+        function displayJobs() {
+            let jobs = document.getElementById("jobs");
+            jobs.innerHTML = "";
+
+            applications.forEach(job => {
+                let item = document.createElement("div");
+                item.className = "job";
+
+                let title = document.createElement("h3");
+                title.textContent = job.company;
+
+                let role = document.createElement("p");
+                role.textContent = "Role: " + job.role;
+
+                let status = document.createElement("p");
+                status.textContent = "Status: " + job.status;
+
+                item.append(title, role, status);
+                jobs.appendChild(item);
+            });
+        }
+    </script>
+</body>
+</html>
